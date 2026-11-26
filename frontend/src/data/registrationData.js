@@ -1,0 +1,62 @@
+export const BARANGAYS = [
+  'Abella',
+  'Bagumbayan Norte',
+  'Bagumbayan Sur',
+  'Balatas',
+  'Calauag',
+  'Cararayan',
+  'Carolina',
+  'Concepcion Grande',
+  'Concepcion Pequeña',
+  'Dayangdang',
+  'Del Rosario',
+  'Dinaga',
+  'Igualdad Interior',
+  'Lerma',
+  'Liboton',
+  'Mabolo',
+  'Pacol',
+  'Panicuason',
+  'Peñafrancia',
+  'Sabang',
+  'San Felipe',
+  'San Francisco',
+  'San Isidro',
+  'Santa Cruz',
+  'Tabuco',
+  'Tinago',
+  'Triangulo',
+]
+
+export const REQUIRED_DOCUMENTS = [
+  {
+    id: 'zoning',
+    title: 'Zoning Clearance',
+    office: 'City Planning and Development Office (CPDO)',
+  },
+  {
+    id: 'building',
+    title: 'Building Permit and Occupancy Permit',
+    office: 'City Engineer’s Office (Building Official)',
+  },
+  {
+    id: 'sanitary',
+    title: 'Sanitary Permit',
+    office: 'City Health Office',
+  },
+  {
+    id: 'environmental',
+    title: 'Environmental Clearance',
+    office: 'City Environment and Natural Resources Office (CENRO)',
+  },
+  {
+    id: 'fire',
+    title: 'Fire exit and extinguisher plan',
+    office: 'Bureau of Fire Protection (BFP)',
+  },
+  {
+    id: 'mayor',
+    title: 'Mayor’s Permit',
+    office: 'CTO (City Treasurer’s Office)',
+  },
+]
