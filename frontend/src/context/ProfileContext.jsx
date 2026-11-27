@@ -8,6 +8,8 @@ const DEFAULTS = {
   name: 'Rosa Marmot',
   email: 'rosa.marmot@example.com',
   phone: '0917 555 0148',
+  avatar: '/landlord/avatar.jpg',
+  cover: '/landlord/cover.jpg',
   prefs: { email: true, sms: false, leadDays: 30 },
 }
 
@@ -16,7 +18,13 @@ function load() {
     const raw = localStorage.getItem(KEY)
     if (!raw) return DEFAULTS
     const saved = JSON.parse(raw)
-    return { ...DEFAULTS, ...saved, prefs: { ...DEFAULTS.prefs, ...saved.prefs } }
+    return {
+      ...DEFAULTS,
+      ...saved,
+      avatar: saved.avatar !== undefined ? saved.avatar : DEFAULTS.avatar,
+      cover: saved.cover !== undefined ? saved.cover : DEFAULTS.cover,
+      prefs: { ...DEFAULTS.prefs, ...saved.prefs },
+    }
   } catch {
     return DEFAULTS
   }

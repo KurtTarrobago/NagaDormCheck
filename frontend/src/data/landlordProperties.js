@@ -8,6 +8,8 @@ export const LANDLORD_PROPERTIES = [
     price: 3600,
     status: 'Verified',
     stage: 3,
+    image: '/landlord/property1.jpg',
+    images: ['/landlord/property1.jpg'],
   },
   {
     id: 2,
@@ -18,6 +20,8 @@ export const LANDLORD_PROPERTIES = [
     price: 3600,
     status: 'Pending',
     stage: 1,
+    image: '/landlord/property2.jpg',
+    images: ['/landlord/property2.jpg'],
   },
   {
     id: 3,
@@ -28,6 +32,8 @@ export const LANDLORD_PROPERTIES = [
     price: 3600,
     status: 'Verified',
     stage: 3,
+    image: '/landlord/property3.jpg',
+    images: ['/landlord/property3.jpg'],
   },
 ]
 

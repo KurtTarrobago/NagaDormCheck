@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Info } from 'lucide-react'
 import Field from '../../components/Field'
 import { ACCOMMODATIONS } from '../../data/accommodations'
 import { useBoarder } from '../../context/BoarderContext'
@@ -86,14 +85,6 @@ export default function Payments() {
       <p className="mt-1 text-xs text-slate-500">
         See what you owe for each booking request and record what you’ve paid.
       </p>
-
-      <div className="mt-4 flex gap-3 rounded-xl bg-blue-50 p-4 text-slate-700">
-        <Info size={16} className="mt-0.5 shrink-0 text-brand" />
-        <p className="text-[11px] leading-relaxed">
-          NagaDormCheck doesn’t process payments. Pay the owner directly when you move in, then
-          record it here so both of you have a copy. The owner confirms it later.
-        </p>
-      </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-3">
         <Summary label="Due at move-in" value={peso(due)} caption="Rent plus deposit, not yet paid" />
