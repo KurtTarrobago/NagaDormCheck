@@ -1,15 +1,40 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { Building2, Check, ChevronLeft, FileText, MapPin } from 'lucide-react'
+import { Building2, Camera, Check, ChevronLeft, FileText, MapPin, Trash2 } from 'lucide-react'
 import { buildDetail } from '../../data/propertyDetails'
 import { useLandlord } from '../../context/LandlordContext'
 
 const MAX_SIZE = 10 * 1024 * 1024
 const DOC_TYPES = ['application/pdf', 'image/jpeg', 'image/png']
+const PHOTOS_KEY = 'ndc_landlord_property_photos'
 
 const STATUS_STYLES = {
   Verified: 'bg-green-200 border-green-600 text-green-900',
   Pending: 'bg-yellow-200 border-yellow-600 text-yellow-900',
+}
+
+function loadPropertyPhotos(property) {
+  try {
+    const raw = localStorage.getItem(PHOTOS_KEY)
+    if (raw) {
+      const map = JSON.parse(raw)
+      if (Array.isArray(map[property.id])) return map[property.id]
+    }
+  } catch {
+    // ignore storage read issues
+  }
+  return property.images || (property.image ? [property.image] : [])
+}
+
+function savePropertyPhotos(propertyId, list) {
+  try {
+    const raw = localStorage.getItem(PHOTOS_KEY)
+    const map = raw ? JSON.parse(raw) : {}
+    map[propertyId] = list
+    localStorage.setItem(PHOTOS_KEY, JSON.stringify(map))
+  } catch {
+    // ignore storage write issues
+  }
 }
 
 function formatDate(iso) {
@@ -42,10 +67,24 @@ function Card({ title, subtitle, children }) {
 export default function PropertyView() {
   const { id } = useParams()
   const { properties, changes, replaceDocument } = useLandlord()
+  const photoInputRef = useRef(null)
   const [previews, setPreviews] = useState({})
   const [errors, setErrors] = useState({})
 
   const property = properties.find((p) => String(p.id) === id)
+  const [photos, setPhotos] = useState(() => (property ? loadPropertyPhotos(property) : []))
+  const [activeIdx, setActiveIdx] = useState(0)
+  const [imgFailed, setImgFailed] = useState(false)
+  const [photoError, setPhotoError] = useState('')
+
+  useEffect(() => {
+    if (!property) return
+    setPhotos(loadPropertyPhotos(property))
+    setActiveIdx(0)
+    setImgFailed(false)
+    setPhotoError('')
+  }, [property?.id])
+
   if (!property) return <Navigate to="/landlord/properties" replace />
 
   const { documents, activity } = buildDetail(property, changes[property.id])
@@ -53,6 +92,46 @@ export default function PropertyView() {
   const address = property.street
     ? `${property.street}, ${property.area}`
     : `${property.area}, Naga City`
+
+  const currentPhoto = photos[activeIdx] || photos[0] || ''
+
+  function handleAddPhotos(e) {
+    const files = Array.from(e.target.files || [])
+    e.target.value = ''
+    if (files.length === 0) return
+
+    const invalid = files.find((f) => !f.type.startsWith('image/') || f.size > 4 * 1024 * 1024)
+    if (invalid) {
+      setPhotoError('Each photo must be a JPG, PNG, or WebP image under 4 MB')
+      return
+    }
+    setPhotoError('')
+
+    Promise.all(
+      files.map(
+        (file) =>
+          new Promise((resolve) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(String(reader.result || ''))
+            reader.readAsDataURL(file)
+          })
+      )
+    ).then((dataUrls) => {
+      const next = [...photos, ...dataUrls.filter(Boolean)]
+      setPhotos(next)
+      setActiveIdx(next.length - dataUrls.length)
+      setImgFailed(false)
+      savePropertyPhotos(property.id, next)
+    })
+  }
+
+  function handleRemovePhoto(index) {
+    const next = photos.filter((_, i) => i !== index)
+    setPhotos(next)
+    setActiveIdx((prev) => Math.max(0, Math.min(prev, next.length - 1)))
+    setImgFailed(false)
+    savePropertyPhotos(property.id, next)
+  }
 
   function handleReplace(doc) {
     return (e) => {
@@ -87,8 +166,70 @@ export default function PropertyView() {
       </Link>
 
       <section className="flex flex-col gap-5 rounded-xl bg-white p-4 shadow-sm sm:flex-row">
-        <div className="flex h-44 items-center justify-center rounded-lg bg-slate-200 text-slate-400 sm:h-auto sm:w-64 sm:shrink-0">
-          <Building2 size={40} />
+        <div className="sm:w-72 sm:shrink-0">
+          <div className="relative h-44 overflow-hidden rounded-lg bg-slate-200">
+            {currentPhoto && !imgFailed ? (
+              <img
+                src={currentPhoto}
+                alt={property.name}
+                onError={() => setImgFailed(true)}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-slate-400">
+                <Building2 size={40} />
+              </div>
+            )}
+
+            <input
+              ref={photoInputRef}
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleAddPhotos}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => photoInputRef.current?.click()}
+              className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-sm hover:bg-white"
+            >
+              <Camera size={12} />
+              Add photos
+            </button>
+          </div>
+
+          {photos.length > 0 && (
+            <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-1">
+              {photos.map((src, idx) => (
+                <div key={`${src.slice(0, 24)}-${idx}`} className="group relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveIdx(idx)
+                      setImgFailed(false)
+                    }}
+                    className={`block h-11 w-14 overflow-hidden rounded-md border-2 ${
+                      idx === activeIdx
+                        ? 'border-brand'
+                        : 'border-transparent opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={src} alt="" className="h-full w-full object-cover" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleRemovePhoto(idx)}
+                    aria-label="Remove photo"
+                    className="absolute -right-1 -top-1 hidden h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-white group-hover:flex"
+                  >
+                    <Trash2 size={9} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+          {photoError && <p className="mt-1 text-[11px] text-red-600">{photoError}</p>}
         </div>
 
         <div className="flex-1 py-1">

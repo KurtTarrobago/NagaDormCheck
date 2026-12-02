@@ -100,7 +100,7 @@ export default function Applications() {
                   className={`flex flex-col gap-2 px-5 py-3.5 hover:bg-slate-50 ${COLUMNS}`}
                 >
                   <div className="flex items-center gap-3">
-                    <ApplicationThumb className="h-11 w-11" />
+                    <ApplicationThumb src={a.image} alt={a.name} className="h-11 w-11" />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-slate-900">{a.name}</p>
                       <p className="truncate text-[11px] text-brand">

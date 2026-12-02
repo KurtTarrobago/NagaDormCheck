@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Building2 } from 'lucide-react'
 import { formatDate } from '../../../data/lguData'
 
@@ -11,14 +12,28 @@ function Stat({ label, value }) {
 }
 
 export default function SummaryTab({ app, review }) {
+  const [imgFailed, setImgFailed] = useState(false)
   const occupancy = Math.round(((app.beds - app.bedsOpen) / app.beds) * 100)
+
+  useEffect(() => {
+    setImgFailed(false)
+  }, [app.id])
 
   return (
     <div className="space-y-4">
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-        <div className="flex h-40 items-center justify-center bg-blue-50 text-brand/60">
-          <Building2 size={36} />
-        </div>
+        {app.image && !imgFailed ? (
+          <img
+            src={app.image}
+            alt={app.name}
+            onError={() => setImgFailed(true)}
+            className="h-48 w-full object-cover"
+          />
+        ) : (
+          <div className="flex h-40 items-center justify-center bg-blue-50 text-brand/60">
+            <Building2 size={36} />
+          </div>
+        )}
         <div className="p-5">
           <p className="text-[11px] font-semibold text-brand">{app.type}</p>
           <h2 className="mt-1 text-xl font-bold text-slate-900">{app.name}</h2>

@@ -1,6 +1,7 @@
 import { REQUIRED_DOCUMENTS } from './registrationData'
 
 export const STAFF_NAME = 'Engr. Ramon Dela Cruz'
+export const STAFF_AVATAR = '/lgu/staff.jpg'
 
 // Same six documents the landlord uploads during registration
 export const REVIEW_DOCUMENTS = REQUIRED_DOCUMENTS.map((doc) => ({
@@ -33,6 +34,7 @@ export const LGU_APPLICATIONS = [
     rate: 3600,
     submittedAt: '2026-11-17',
     status: 'Under review',
+    image: '/lgu/app1.jpg',
   },
   {
     id: 2,
@@ -50,6 +52,7 @@ export const LGU_APPLICATIONS = [
     rate: 2800,
     submittedAt: '2026-11-10',
     status: 'Under review',
+    image: '/lgu/app2.jpg',
   },
   {
     id: 3,
@@ -67,6 +70,7 @@ export const LGU_APPLICATIONS = [
     rate: 3200,
     submittedAt: '2026-11-02',
     status: 'Under review',
+    image: '/lgu/app3.jpg',
   },
   {
     id: 4,
@@ -84,6 +88,7 @@ export const LGU_APPLICATIONS = [
     rate: 4000,
     submittedAt: '2026-09-18',
     status: 'Approved',
+    image: '/lgu/app4.jpg',
   },
   {
     id: 5,
@@ -101,6 +106,7 @@ export const LGU_APPLICATIONS = [
     rate: 3600,
     submittedAt: '2026-08-05',
     status: 'Approved',
+    image: '/lgu/app5.jpg',
   },
   {
     id: 6,
@@ -118,6 +124,7 @@ export const LGU_APPLICATIONS = [
     rate: 2200,
     submittedAt: '2026-10-21',
     status: 'Needs correction',
+    image: '/lgu/app6.jpg',
   },
 ]
 

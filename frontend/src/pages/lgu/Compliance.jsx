@@ -167,7 +167,7 @@ export default function Compliance() {
                   to={`/lgu/applications/${r.id}`}
                   className="flex items-center gap-3 hover:opacity-80"
                 >
-                  <ApplicationThumb className="h-11 w-11" />
+                  <ApplicationThumb src={r.image} alt={r.name} className="h-11 w-11" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-slate-900">{r.name}</p>
                     <p className="truncate text-[11px] text-brand">

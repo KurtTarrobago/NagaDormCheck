@@ -76,7 +76,7 @@ export default function ReviewWindow() {
           >
             <ArrowLeft size={16} />
           </button>
-          <ApplicationThumb className="h-10 w-10" />
+          <ApplicationThumb src={app.image} alt={app.name} className="h-10 w-10" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[11px] font-semibold text-brand">
               Focused review · {app.ref}

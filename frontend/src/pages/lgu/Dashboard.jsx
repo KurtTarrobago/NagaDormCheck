@@ -26,7 +26,7 @@ function Row({ item }) {
         to={`/lgu/applications/${item.id}`}
         className="flex items-center gap-3 rounded-xl border border-slate-100 p-2 hover:bg-slate-50"
       >
-        <ApplicationThumb />
+        <ApplicationThumb src={item.image} alt={item.name} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-semibold text-slate-900">{item.name}</p>
           <p className="truncate text-[10px] text-slate-500">

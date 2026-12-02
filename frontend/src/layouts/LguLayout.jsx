@@ -13,6 +13,7 @@ import {
 import LguNotificationBell from '../components/LguNotificationBell'
 import { LguNotificationsProvider } from '../context/LguNotificationsContext'
 import { useLgu } from '../context/LguContext'
+import { STAFF_AVATAR, STAFF_NAME } from '../data/lguData'
 
 function getTitle(pathname) {
   if (pathname.startsWith('/lgu/applications')) return 'Applications'
@@ -45,6 +46,7 @@ function NavItem({ to, label, icon: Icon, end, badge, onClick }) {
 
 function LguShell() {
   const [open, setOpen] = useState(false)
+  const [avatarFailed, setAvatarFailed] = useState(false)
   const close = () => setOpen(false)
   const { pathname } = useLocation()
   const { awaitingCount, unreadCount } = useLgu()
@@ -94,11 +96,20 @@ function LguShell() {
         <div className="mt-auto p-3">
           <div className="rounded-xl border border-white/10 bg-white/5 p-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-navy">
-                RD
-              </div>
+              {STAFF_AVATAR && !avatarFailed ? (
+                <img
+                  src={STAFF_AVATAR}
+                  alt={STAFF_NAME}
+                  onError={() => setAvatarFailed(true)}
+                  className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-white/20"
+                />
+              ) : (
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-navy">
+                  RD
+                </div>
+              )}
               <div className="min-w-0">
-                <p className="truncate text-xs font-semibold">Engr. Ramon Dela Cruz</p>
+                <p className="truncate text-xs font-semibold">{STAFF_NAME}</p>
                 <p className="text-[10px] text-white/70">LGU staff</p>
               </div>
             </div>
